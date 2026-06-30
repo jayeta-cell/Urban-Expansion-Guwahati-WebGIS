@@ -4,7 +4,15 @@
 
 var leftLayer;
 var rightLayer;
-var map = L.map('map');
+var map = L.map('map', {
+    dragging: false,
+    touchZoom: false,
+    doubleClickZoom: false,
+    scrollWheelZoom: false,
+    boxZoom: false,
+    keyboard: false,
+    tap: false
+});
 
 // Satellite basemap
 L.tileLayer(
@@ -67,12 +75,33 @@ async function loadMaps() {
     rightLayer.addTo(map);
 
     map.fitBounds(leftLayer.getBounds());
+    
+    // ============================================================
+    // LOCK MAP TO STUDY AREA (NEW CODE)
+    // ============================================================
+    
+    lockMapBounds();
 
     // Initialize swipe slider
     initializeSwipe();
 }
 
 loadMaps();
+
+// ============================================================
+// LOCK MAP BOUNDS FUNCTION (NEW)
+// ============================================================
+
+function lockMapBounds() {
+    var bounds = leftLayer.getBounds();
+    var maxBounds = bounds.pad(0.1);
+    
+    map.setMaxBounds(maxBounds);
+    map.on('drag', function() {
+        map.panInsideBounds(maxBounds, { animate: false });
+    });
+}
+
 // ============================================================
 // CUSTOM SWIPE SLIDER FOR GEORASTERLAYER
 // ============================================================
@@ -82,6 +111,7 @@ var isSliding = false;
 var swipeX = 0;
 var rafId = null;
 var mapWrapper;
+var mapDraggingWasEnabled = false;
 
 function initializeSwipe() {
     swipeHandle = document.getElementById('swipe-handle');
@@ -104,15 +134,15 @@ function initializeSwipe() {
         document.addEventListener('mousemove', doSlide);
         document.addEventListener('mouseup', stopSlide);
 
-        // Touch events
+        // Touch events with passive: false to allow preventDefault
         swipeHandle.addEventListener('touchstart', startSlide, { passive: false });
         document.addEventListener('touchmove', doSlide, { passive: false });
-        document.addEventListener('touchend', stopSlide);
+        document.addEventListener('touchend', stopSlide, { passive: false });
 
         // Continuous clip reapplication on every animation frame
         function continuousClip() {
             reapplyClipping();
-            rafId = requestAnimationFrame(continuousClip);
+            requestAnimationFrame(continuousClip);
         }
         rafId = requestAnimationFrame(continuousClip);
 
@@ -135,12 +165,26 @@ function initializeSwipe() {
 function startSlide(e) {
     isSliding = true;
     swipeHandle.classList.add('dragging');
+    
+    // Disable map dragging on touch/mouse down
+    mapDraggingWasEnabled = map.dragging.enabled();
+    map.dragging.disable();
+    
     e.preventDefault();
 }
 
-function stopSlide() {
+function stopSlide(e) {
     isSliding = false;
     swipeHandle.classList.remove('dragging');
+    
+    // Re-enable map dragging on touch/mouse up
+    if (mapDraggingWasEnabled) {
+        map.dragging.enable();
+    }
+    
+    if (e) {
+        e.preventDefault();
+    }
 }
 
 function doSlide(e) {
