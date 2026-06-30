@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Expansion in Guwahati (2005–2025) - WebGIS Swipe Comparison</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Leaflet Scale Control CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-scale@1.0.0/dist/leaflet-control-scale.css" />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">Urban Expansion in Guwahati (2005–2025)</h1>
+        <p class="page-subtitle">WebGIS-Based Built-up Area Change Detection using GeoTIFF and Leaflet</p>
+    </div>
+
+    <!-- Map Container Wrapper -->
+    <div class="map-wrapper">
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- Year Labels -->
+        <div class="year-label left-year-label">Built-up 2005</div>
+        <div class="year-label right-year-label">Built-up 2025</div>
+
+        <!-- Swipe Handle -->
+        <div id="swipe-handle">
+            <div class="swipe-arrow left-arrow">◀</div>
+            <div class="swipe-arrow right-arrow">▶</div>
+        </div>
+
+        <!-- North Arrow -->
+        <div class="north-arrow">
+            <svg viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg" class="north-arrow-svg">
+                <!-- Arrow triangle -->
+                <polygon points="20,5 35,35 20,30 5,35" fill="black" stroke="black" stroke-width="0.5"/>
+                <!-- N letter -->
+                <text x="20" y="50" font-size="14" font-weight="bold" text-anchor="middle" fill="black">N</text>
+            </svg>
+        </div>
+
+        <!-- Legend Box -->
+        <div class="legend-box">
+            <div class="legend-title">Legend</div>
+            <div class="legend-item">
+                <div class="legend-color"></div>
+                <span>Built-up Area</span>
+            </div>
+            <div class="legend-item basemap-item">
+                <span>Basemap: Esri World Imagery</span>
+            </div>
+        </div>
+
+        <!-- Developer Credit -->
+        <div class="developer-credit">
+            Developed by Jayeta Sarkar
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Leaflet Scale Control JS -->
+    <script src="https://unpkg.com/leaflet-control-scale@1.0.0/dist/leaflet-control-scale.js"></script>
+
+    <!-- GeoTIFF Library -->
+    <script src="https://unpkg.com/geotiff/dist-browser/geotiff.js"></script>
+
+    <!-- GeoRaster -->
+    <script src="https://unpkg.com/georaster/dist/georaster.browser.min.js"></script>
+
+    <!-- GeoRaster Layer for Leaflet -->
+    <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+
+    <!-- Your JavaScript -->
+    <script src="JS/script.js"></script>
+
+</body>
+
+</html>
